@@ -1,0 +1,10 @@
+mcp[cli]
+pydantic
+python-dotenv
+sqlalchemy
+PyGithub
+streamlit
+pytest
+pandas
+langgraph
+langchain-groq
