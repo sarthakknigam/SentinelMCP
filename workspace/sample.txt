@@ -1,0 +1,3 @@
+SentinelMCP is a risk-aware MCP server.
+
+It uses human approval for sensitive operations.
