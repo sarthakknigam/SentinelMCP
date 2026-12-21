@@ -7,3 +7,15 @@ Built an MCP server that acts as a controlled layer between the AI agent and ext
  Low-risk actions can run automatically, while sensitive actions are paused for human
 approval. 
 Approved actions are executed and their outcomes are recorded in an audit log.
+
+
+
+
+
+| # | Guardrail | What it does | Example | Expected behavior |
+|---|---|---|---|---|
+| 1 | **Path Validation** | Restricts file access to the permitted workspace and prevents path traversal attacks. | `../../secret.txt` | Blocks access outside the workspace. |
+| 2 | **Sensitive File Protection** | Prevents access to configured sensitive files containing credentials or secrets. | `.env`, `credentials.json`, `secrets.txt` | Denies access to protected files. |
+| 3 | **Directory Restrictions** | Blocks access to restricted directories within the workspace. | `.git`, `.venv`, `node_modules`, `__pycache__` | Denies access to restricted directories. |
+| 4 | **Tool Allowlisting** | Allows only explicitly approved tools to pass the permission check. | `read_file_tool` vs. `execute_command` | Allows approved tools and blocks unauthorized ones. |
+| 5 | **Argument Validation** | Validates tool inputs, data types, empty values, and content-size limits. | Empty search query, integer instead of string, content exceeding 1 MB | Rejects invalid arguments before execution. |
